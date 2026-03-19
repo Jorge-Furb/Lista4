@@ -21,19 +21,23 @@ public class Funcionario {
 		return nome;
 	}
 	public void setNome(String nome) {
-		if(nome.trim().isEmpty()) {
-			throw new IllegalArgumentException("Nome invalido");
-		}
-		this.nome = nome;
+			if(nome.trim().isEmpty()) {
+				throw new IllegalArgumentException("Nome invalido");
+			}
+			this.nome = nome;
+	
 	}
 	public double getSalario() {
 		return salario;
 	}
 	public void setSalario(double salario) {
+		
 		if(salario<0) {
-			throw new IllegalArgumentException("Pobre fudido, teu salario é negativo?!?!?!?");
+			throw new IllegalArgumentException("Erro,valor de salario negativo");
 		}
 		this.salario = salario;
+		
+		
 	}
 	public FaixaIrpf indentificarFaixIrpf() {
 		if(salario<F1) {

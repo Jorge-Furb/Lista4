@@ -51,10 +51,17 @@ class FuncionarioTest {
         assertEquals(esperadoFaixa, f6.indentificarFaixIrpf());
         assertEquals(esperadoImposto, f6.calcularIrpf(), tolerancia);
 
-        
-        Exception ex = assertThrows(IllegalArgumentException.class,()->{
-        	Funcionario f7 = new Funcionario("Yekindar", -100);
+        String msgEsperadaSalario = "Erro,valor de salario negativo";
+        Exception ex = assertThrows(IllegalArgumentException.class,()->{  
+        	Funcionario f7 = new Funcionario("  Yekindar   ", -100);
         });
+        assertEquals(msgEsperadaSalario, ex.getMessage());
         
+        String msgEsperadaNome = "Nome invalido";
+        ex = assertThrows(IllegalArgumentException.class,()->{
+        	Funcionario f8 = new Funcionario ("     ", -100);   	
+        });
+    	assertEquals(msgEsperadaNome,ex.getMessage());
+    	
     }
 }
